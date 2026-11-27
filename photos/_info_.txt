@@ -1,0 +1,22 @@
+############################################
+# How to setup the environment (gehoot)
+############################################
+* Install Miniforge latest windows from https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Windows-x86_64.exe
+* Update conda with $:conda update conda
+* Create a new environment with python:
+conda create --name colores python
+
+* Activate the environment with:
+conda activate colors
+
+***********************************************
+*** Packages to install on environment
+***********************************************
+
+*** base installation: extcolors
+conda update conda
+pip install opencv-python
+conda install -c conda-forge opencv
+pip install extcolors
+
+

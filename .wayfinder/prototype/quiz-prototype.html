@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geo Mega Quiz — Prototype</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; }
+  .app { max-width: 600px; margin: 0 auto; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; flex-shrink: 0; }
+  .title { font-size: 1.25rem; font-weight: 700; color: #38bdf8; }
+  .btn { background: #3b82f6; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.9rem; }
+  .btn:hover { background: #2563eb; }
+  .btn.secondary { background: #475569; }
+  .screen { padding: 1.5rem; flex: 1; overflow-y: auto; display: none; }
+  .screen.active { display: block; }
+  h2 { margin-bottom: 1rem; color: #38bdf8; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 0.75rem; padding: 1rem; cursor: pointer; transition: border 0.2s; }
+  .card:hover { border-color: #3b82f6; }
+  .card h3 { color: #f8fafc; margin-bottom: 0.25rem; }
+  .card p { color: #94a3b8; font-size: 0.85rem; }
+  .tag { display: inline-block; background: #334155; color: #cbd5e1; font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 0.375rem; margin-right: 0.3rem; margin-bottom: 0.3rem; }
+  .progress { height: 6px; background: #334155; border-radius: 3px; margin-bottom: 1rem; overflow: hidden; flex-shrink: 0; }
+  .progress-fill { height: 100%; background: #38bdf8; width: 0%; transition: width 0.3s; }
+  .hidden { display: none !important; }
+  .options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+  .option { background: #1e293b; border: 1px solid #334155; border-radius: 0.5rem; padding: 1rem; cursor: pointer; text-align: left; }
+  .option:hover { border-color: #3b82f6; }
+  .option.correct { border-color: #22c55e; background: #064e3b; }
+  .option.wrong { border-color: #ef4444; background: #7f1d1d; }
+  .feedback { margin-top: 0.5rem; font-weight: 600; min-height: 1.2rem; }
+  .feedback.correct { color: #4ade80; }
+  .feedback.wrong { color: #f87171; }
+  .result { text-align: center; padding: 2rem; flex-shrink: 0; }
+  .score { font-size: 3rem; font-weight: 800; color: #38bdf8; }
+  .stimulus { border: 1px solid #334155; border-radius: 0.75rem; padding: 1rem; margin-bottom: 1rem; background: #1e293b; text-align: center; flex-shrink: 0; }
+  .flag-img { width: 120px; height: 80px; object-fit: cover; border: 1px solid #334155; border-radius: 0.5rem; }
+  .sil-img { width: 120px; height: 80px; object-fit: contain; border: 1px solid #334155; border-radius: 0.5rem; background: #000; }
+  .text-val { font-size: 2rem; font-weight: 700; color: #38bdf8; }
+  .unit { font-size: 1rem; color: #94a3b8; margin-left: 0.25rem; }
+  .sort-list { list-style: none; padding: 0; margin: 1rem 0; }
+  .sort-item { background: #1e293b; border: 1px solid #334155; border-radius: 0.5rem; padding: 0.75rem 1rem; margin-bottom: 0.5rem; cursor: grab; display: flex; justify-content: space-between; align-items: center; }
+  .sort-item:active { cursor: grabbing; }
+  .sort-handle { color: #64748b; }
+  .compare-row { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .compare-card { background: #1e293b; border: 1px solid #334155; border-radius: 0.75rem; padding: 1.5rem; cursor: pointer; text-align: center; }
+  .compare-card.selected { border-color: #3b82f6; background: #1e3a5f; }
+  .compare-card.correct { border-color: #22c55e; background: #064e3b; }
+  .compare-card.wrong { border-color: #ef4444; background: #7f1d1d; }
+  .assign-pair { display: flex; align-items: center; gap: 0.75rem; background: #1e293b; border: 1px solid #334155; border-radius: 0.5rem; padding: 0.75rem 1rem; margin-bottom: 0.5rem; cursor: pointer; }
+  .assign-pair.selected { border-color: #3b82f6; background: #1e3a5f; }
+  .assign-pair.correct { border-color: #22c55e; background: #064e3b; }
+  .assign-pair.wrong { border-color: #ef4444; background: #7f1d1d; }
+  /* Two tiles per line on selection screens */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .grid-1 { display: block; gap: 1rem; }
+  .grid-1 > .card { margin-bottom: 1rem; }
+  @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+  /* Reveal answer styling */
+  .reveal-answer { margin-top: 0.5rem; font-size: 0.95rem; color: #94a3b8; }
+  .reveal-answer .label { font-weight: 600; color: #cbd5e1; }
+  .reveal-answer .value { color: #38bdf8; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div id="cancel-dialog" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem;">
+    <div style="background:#1e293b;padding:1.5rem;border-radius:0.75rem;border:1px solid #334155;max-width:300px;text-align:center;">
+      <p style="margin-bottom:1rem;color:#e2e8f0;">Cancel the current game? All progress will be lost.</p>
+      <div style="display:flex;gap:0.5rem;justify-content:center;">
+        <button class="btn" onclick="closeCancelDialog()">No</button>
+        <button class="btn danger" onclick="doCancel()">Yes</button>
+      </div>
+    </div>
+  </div>
+  <div class="app">
+  <header>
+    <div class="title">Geo Mega Quiz</div>
+    <div class="user">Guest</div>
+    <button class="btn secondary" onclick="confirmCancel()">Cancel</button>
+  </header>
+
+  <!-- Selection screen: pick dataset -->
+  <div class="screen active" id="sel-dataset">
+    <h2>Select dataset</h2>
+    <div style="display:flex; flex-direction:column; gap:1rem;">
+      <div class="card" onclick="showSelCategory('countries')">
+        <h3>Countries</h3>
+        <p>Flag · Silhouette · Population · Surface · Max Elevation · Density</p>
+      </div>
+      <div class="card" onclick="showSelCategory('cities')">
+        <h3>Cities</h3>
+        <p>Population · Latitude · Longitude</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Selection screen: pick category (dataset fixed) -->
+  <div class="screen" id="sel-category">
+    <h2 id="cat-title">Select category</h2>
+    <div id="cat-list" class="grid-2"></div>
+    <button class="btn secondary" onclick="showScreen('sel-dataset')" style="margin-top:1rem">Back</button>
+  </div>
+
+  <!-- Selection screen: pick game mode (dataset + category fixed) -->
+  <div class="screen" id="sel-mode">
+    <h2 id="mode-title">Select game mode</h2>
+    <div id="mode-list" class="grid-2"></div>
+    <button class="btn secondary" onclick="showScreen('sel-category')" style="margin-top:1rem">Back</button>
+  </div>
+
+  <!-- Quiz screen -->
+  <div class="screen" id="quiz">
+    <div class="progress"><div class="progress-fill" id="progress"></div></div>
+    <div id="q-container" style="margin-bottom:1rem"></div>
+    <div id="stimulus" class="stimulus hidden"></div>
+    <div id="options" class="options"></div>
+    <div id="feedback" class="feedback"></div>
+    <div id="reveal" class="reveal-answer hidden"></div>
+    <div id="nav" style="margin-top:1rem; display:flex; gap:0.5rem;"></div>
+    <div id="result" class="result hidden">
+      <h2>Game Over</h2>
+      <div class="score" id="score">0/10</div>
+      <p id="msg"></p>
+      <button class="btn" onclick="showScreen('sel-dataset')">Play Again</button>
+      <button class="btn secondary" onclick="showScreen('sel-dataset')">Cancel</button>
+    </div>
+  </div>
+</div>
+<script>
+  const STATE = { dataset: null, category: null, mode: null, qi: 0, score: 0 };
+
+  function showScreen(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function confirmCancel(){ document.getElementById('cancel-dialog').classList.remove('hidden'); }
+  function closeCancelDialog(){ document.getElementById('cancel-dialog').classList.add('hidden'); }
+  function doCancel(){ closeCancelDialog(); showScreen('sel-dataset'); STATE.qi=0; STATE.score=0; }
+
+  const COUNTRIES = [
+    {id:'CN', name:'China', flag:'https://flagcdn.com/w40/cn.png', population:1411, surface:9596961, max_elevation:8848, density:147},
+    {id:'IN', name:'India', flag:'https://flagcdn.com/w40/in.png', population:1393, surface:3287263, max_elevation:8516, density:464},
+    {id:'US', name:'United States', flag:'https://flagcdn.com/w40/us.png', population:333, surface:9833517, max_elevation:4420, density:36},
+    {id:'BR', name:'Brazil', flag:'https://flagcdn.com/w40/br.png', population:214, surface:8515767, max_elevation:2994, density:25},
+    {id:'RU', name:'Russia', flag:'https://flagcdn.com/w40/ru.png', population:144, surface:17098242, max_elevation:5642, density:8},
+    {id:'AU', name:'Australia', flag:'https://flagcdn.com/w40/au.png', population:26, surface:7692024, max_elevation:2228, density:3}
+  ];
+  const CITIES = [
+    {id:'JP_Tokyo', name:'Tokyo', country:'Japan', population:37.98, latitude:35.6762, longitude:139.6503},
+    {id:'IN_Delhi', name:'Delhi', country:'India', population:29.62, latitude:28.6139, longitude:77.2090},
+    {id:'CN_Shanghai', name:'Shanghai', country:'China', population:27.06, latitude:31.2304, longitude:121.4737},
+    {id:'BR_SaoPaulo', name:'São Paulo', country:'Brazil', population:22.04, latitude:-23.5505, longitude:-46.6333},
+    {id:'MX_MexicoCity', name:'Mexico City', country:'Mexico', population:21.78, latitude:19.4326, longitude:-99.1332},
+    {id:'EG_Cairo', name:'Cairo', country:'Egypt', population:20.48, latitude:30.0444, longitude:31.2357}
+  ];
+
+  const CATS_COUNTRIES = [
+    {key:'flag', label:'Flag', type:'image', modes:['assign','guess']},
+    {key:'silhouette', label:'Silhouette', type:'image', modes:['assign','guess']},
+    {key:'population', label:'Population', type:'number', unit:'M', modes:['assign','guess','sort','compare']},
+    {key:'surface', label:'Surface', type:'number', unit:'km²', modes:['assign','guess','sort','compare']},
+    {key:'max_elevation', label:'Max. Elevation', type:'number', unit:'m', modes:['assign','guess','sort','compare']},
+    {key:'density', label:'Density', type:'number', unit:'/km²', modes:['assign','guess','sort','compare']}
+  ];
+  const CATS_CITIES = [
+    {key:'population', label:'Population', type:'number', unit:'M', modes:['assign','guess','sort','compare']},
+    {key:'latitude', label:'Latitude', type:'number', unit:'°', modes:['assign','guess','sort','compare']},
+    {key:'longitude', label:'Longitude', type:'number', unit:'°', modes:['assign','guess','sort','compare']}
+  ];
+
+  function showSelCategory(dataset){
+    STATE.dataset = dataset;
+    const cats = dataset==='countries' ? CATS_COUNTRIES : CATS_CITIES;
+    document.getElementById('cat-title').textContent = dataset==='countries' ? 'Countries — select category' : 'Cities — select category';
+    const list = document.getElementById('cat-list');
+    list.innerHTML='';
+    list.className = dataset === 'cities' ? 'grid-1' : 'grid-2';
+    cats.forEach(c=>{
+      const card=document.createElement('div');
+      card.className='card';
+      card.innerHTML=`<h3>${c.label}</h3><p>${c.type}</p>`;
+      card.onclick=()=>showSelModes(dataset, c);
+      list.appendChild(card);
+    });
+    showScreen('sel-category');
+  }
+
+  function showSelModes(dataset, cat){
+    STATE.dataset=dataset; STATE.category=cat;
+    document.getElementById('mode-title').textContent = `${cat.label} — select game mode`;
+    const list=document.getElementById('mode-list');
+    list.innerHTML='';
+    cat.modes.forEach(m=>{
+      const card=document.createElement('div');
+      card.className='card';
+      card.innerHTML=`<h3>${m.charAt(0).toUpperCase()+m.slice(1)}</h3><p>${modeDesc(m)}</p>`;
+      card.onclick=()=>startQuiz(dataset, cat, m);
+      list.appendChild(card);
+    });
+    showScreen('sel-mode');
+  }
+
+  function modeDesc(m){
+    const d={assign:'See a value → pick the country/city', guess:'See a country/city → pick the value', sort:'Drag items into order', compare:'A vs B — which is bigger?'};
+    return d[m];
+  }
+
+  // ---- Quiz engine ----
+  const qc=document.getElementById('q-container'), st=document.getElementById('stimulus'), opts=document.getElementById('options'), fb=document.getElementById('feedback'), reveal=document.getElementById('reveal'), nav=document.getElementById('nav'), prog=document.getElementById('progress'), res=document.getElementById('result'), sc=document.getElementById('score'), msg=document.getElementById('msg');
+
+  let items=[];
+  let correctIdx=null;
+  let currentCorrectValue=null;
+  let selectedIdx=null;
+  let sortItems=[];
+
+  function startQuiz(dataset, cat, mode){
+    STATE.mode=mode;
+    STATE.qi=0; STATE.score=0;
+    items = dataset==='countries' ? COUNTRIES : CITIES;
+    showScreen('quiz');
+    nextQuestion();
+  }
+
+  function nextQuestion(){
+    if(STATE.qi>=items.length){ showResult(); return; }
+    qc.innerHTML='';
+    st.classList.add('hidden');
+    opts.innerHTML='';
+    fb.textContent='';
+    reveal.classList.add('hidden');
+    reveal.innerHTML='';
+    nav.innerHTML='';
+    res.classList.add('hidden');
+    prog.style.width=((STATE.qi/items.length)*100)+'%';
+
+    const {dataset, category, mode} = STATE;
+    const item = items[STATE.qi];
+    const catKey = category.key;
+
+    const allNames = items.map(x=>x.name);
+    const allVals = items.map(x=>x[catKey]);
+    const uniqueVals = [...new Set(allVals)];
+
+    if(mode==='assign'){
+      // See value → pick name
+      showStimulus(category, item);
+      qc.innerHTML=`<h3>Question ${STATE.qi+1}/${items.length}</h3><p style="margin-top:0.5rem">Which country/city is this?</p>`;
+      currentCorrectValue = item.name;
+      const optsList = pickOptions(allNames, item.name, 4);
+      correctIdx = optsList.indexOf(item.name);
+      renderNameOptions(optsList, correctIdx);
+    } else if(mode==='guess'){
+      // See name → pick value (NO stimulus during question)
+      qc.innerHTML=`<h3>Question ${STATE.qi+1}/${items.length}</h3><p style="margin-top:0.5rem">What is the ${category.label} of ${item.name}?</p>`;
+      currentCorrectValue = item.name;
+      st.classList.add('hidden');
+      if(category.type==='image'){
+        // Options are images (flags/silhouettes), pick the right one
+        const imgOpts = items.map(x=>({name:x.name, id:x.id, url: category.key==='flag' ? `../../src/data/flags/${x.id}.png` : `../../src/data/silhouettes/${x.id}.png`}));
+        const correctObj = imgOpts.find(x=>x.name===item.name);
+        const others = imgOpts.filter(x=>x.name!==item.name).sort(()=>Math.random()-0.5).slice(0,3);
+        const all = [correctObj, ...others].sort(()=>Math.random()-0.5);
+        correctIdx = all.findIndex(x=>x.name===item.name);
+        renderImageOptions(all, correctIdx, category);
+      } else {
+        currentCorrectValue = item[catKey];
+        const optsList = pickOptions(uniqueVals, item[catKey], 4);
+        correctIdx = optsList.indexOf(item[catKey]);
+        renderValueOptions(optsList, correctIdx, category);
+      }
+    } else if(mode==='sort'){
+      qc.innerHTML=`<h3>Question ${STATE.qi+1}/${items.length}</h3><p style="margin-top:0.5rem">Sort by ${category.label} (largest first)</p>`;
+      st.classList.add('hidden');
+      renderSort(items, category);
+    } else if(mode==='compare'){
+      let b = items[Math.floor(Math.random()*items.length)];
+      while(b===item) b = items[Math.floor(Math.random()*items.length)];
+      const catLabel = category.key==='latitude' ? 'more north' : category.key==='longitude' ? 'more east (Map centered on Europe)' : `bigger ${category.label}`;
+      qc.innerHTML=`<h3>Question ${STATE.qi+1}/${items.length}</h3><p style="margin-top:0.5rem">Which is ${catLabel}?</p>`;
+      st.classList.add('hidden');
+      renderCompare(item, b, category);
+    }
+    qc.innerHTML += `<p style="font-size:0.85rem;color:#94a3b8;margin-top:0.5rem">Dataset: ${STATE.dataset} · Category: ${category.label}</p>`;
+  }
+
+  function showStimulus(category, item){
+    st.classList.remove('hidden');
+    if(category.type==='image'){
+      if(category.key==='flag'){
+        st.innerHTML=`<img class="flag-img" src="../../src/data/flags/${item.id}.png" alt="flag">`;
+      } else {
+        st.innerHTML=`<img class="flag-img" src="../../src/data/silhouettes/${item.id}.png" alt="silhouette">`;
+      }
+    } else {
+      st.innerHTML=`<div class="text-val">${formatVal(item[category.key], category)}</div><div class="unit">${category.unit||''}</div>`;
+    }
+  }
+
+  function formatVal(v, cat){
+    if(cat.type==='number'){
+      if(cat.key==='surface'||cat.key==='max_elevation') return v.toLocaleString();
+      return v;
+    }
+    return v;
+  }
+
+  function pickOptions(arr, correct, n){
+    const others = arr.filter(x=>x!==correct);
+    const shuffled = [...others].sort(()=>Math.random()-0.5).slice(0,n-1);
+    const all = [correct, ...shuffled].sort(()=>Math.random()-0.5);
+    return all;
+  }
+
+  function renderNameOptions(optsList, correctIdx){
+    optsList.forEach((name,i)=>{
+      const el=document.createElement('div');
+      el.className='option';
+      el.textContent=name;
+      el.onclick=()=>{ selectOption(i); };
+      opts.appendChild(el);
+    });
+  }
+
+  function renderValueOptions(optsList, correctIdx, category){
+    optsList.forEach((val,i)=>{
+      const el=document.createElement('div');
+      el.className='option';
+      el.innerHTML=`<span class="text-val">${formatVal(val, category)}</span><span class="unit">${category.unit||''}</span>`;
+      el.onclick=()=>{ selectOption(i); };
+      opts.appendChild(el);
+    });
+  }
+
+  function renderImageOptions(optsList, correctIdx, category){
+    optsList.forEach((opt,i)=>{
+      const el=document.createElement('div');
+      el.className='option';
+      el.style.display='flex';
+      el.style.flexDirection='column';
+      el.style.alignItems='center';
+      el.style.justifyContent='center';
+      if(category.key==='flag'){
+        el.innerHTML=`<img class="flag-img" src="${opt.url}" alt="flag"><div style="margin-top:0.5rem;font-size:0.85rem;color:#94a3b8">${opt.name}</div>`;
+      } else {
+        el.innerHTML=`<img class="flag-img" src="../../src/data/silhouettes/${opt.id}.png" alt="silhouette">`;
+      }
+      el.onclick=()=>{ selectOption(i); };
+      opts.appendChild(el);
+    });
+  }
+
+  function selectOption(idx){
+    selectedIdx=idx;
+    Array.from(opts.children).forEach((c,i)=>{
+      c.style.borderColor = i===idx ? '#3b82f6' : '#334155';
+      c.style.background = i===idx ? '#1e3a5f' : '#1e293b';
+    });
+    nav.innerHTML=`<button class="btn" onclick="submitAnswer()">Submit</button>`;
+  }
+
+  function submitAnswer(){
+    const isCorrect = selectedIdx===correctIdx;
+    if(isCorrect){ STATE.score++; fb.textContent='Correct!'; fb.className='feedback correct'; }
+    else { fb.textContent='Wrong.'; fb.className='feedback wrong'; }
+    const selEl = opts.children[selectedIdx];
+    if(selEl && selectedIdx!==correctIdx){ 
+      selEl.className='option wrong';
+      selEl.style.background='#7f1d1d';
+      selEl.style.borderColor='#ef4444';
+    }
+    if(correctIdx!==null && opts.children[correctIdx]) { 
+      opts.children[correctIdx].className='option correct';
+      opts.children[correctIdx].style.background='#064e3b';
+      opts.children[correctIdx].style.borderColor='#22c55e';
+    }
+    const cv = document.createElement('div');
+    cv.className='reveal-answer';
+    const {category} = STATE;
+    if(category.type==='image'){
+      cv.innerHTML=`<span class="label">Correct answer:</span> <span class="value">${currentCorrectValue}</span>`;
+    } else if(STATE.mode==='assign'){
+      cv.innerHTML=`<span class="label">Correct answer:</span> <span class="value">${currentCorrectValue}</span>`;
+    } else {
+      cv.innerHTML=`<span class="label">Correct value:</span> <span class="value">${formatVal(currentCorrectValue, category)} ${category.unit||''}</span>`;
+    }
+    reveal.classList.remove('hidden');
+    reveal.innerHTML=cv.innerHTML;
+    Array.from(opts.children).forEach(c=>c.style.pointerEvents='none');
+    const isLast = STATE.qi+1 >= items.length;
+    nav.innerHTML=isLast ? `<button class="btn" onclick="showResult()">Finish</button>` : `<button class="btn" onclick="continueToNext()">Continue</button>`;
+  }
+
+  function continueToNext(){
+    selectedIdx=null;
+    STATE.qi++;
+    nextQuestion();
+  }
+
+  function renderSort(list, category){
+    const ul=document.createElement('ul');
+    ul.className='sort-list';
+    const shuffled=[...items].sort(()=>Math.random()-0.5).slice(0,4);
+    sortItems=shuffled;
+    shuffled.forEach((it,idx)=>{
+      const li=document.createElement('li');
+      li.className='sort-item';
+      li.draggable=true;
+      li.dataset.idx=idx;
+      li.innerHTML=`<span>${it.name}</span><span class="sort-handle">⠿</span>`;
+      li.ondragstart=e=>{dragged=li; e.dataTransfer.setData('text','');};
+      li.ondragover=e=>{e.preventDefault(); e.dataTransfer.dropEffect='move';};
+      li.ondrop=e=>{
+        e.preventDefault();
+        if(!dragged) return;
+        const parent=ul;
+        const rect = li.getBoundingClientRect();
+        const midY = rect.top + rect.height / 2;
+        const isBelow = e.clientY > midY;
+        parent.insertBefore(dragged, isBelow ? li.nextSibling : li);
+        dragged=null;
+      };
+      ul.appendChild(li);
+    });
+    opts.appendChild(ul);
+    nav.innerHTML=`<button class="btn" onclick="checkSort()">Submit order</button>`;
+  }
+
+  let dragged=null;
+  function checkSort(){
+    const order=Array.from(opts.querySelectorAll('.sort-item')).map(li=>li.querySelectorAll('span')[0].textContent);
+    const correct=[...sortItems].sort((a,b)=>b[STATE.category.key]-a[STATE.category.key]).map(x=>x.name);
+    const ok=order.every((v,i)=>v===correct[i]);
+    if(ok){ STATE.score++; fb.textContent='Correct order!'; fb.className='feedback correct'; }
+    else { fb.textContent='Wrong order.'; fb.className='feedback wrong'; }
+    // Reveal correct order
+    const cv=document.createElement('div');
+    cv.className='reveal-answer';
+    cv.innerHTML=`<span class="label">Correct order:</span> <span class="value">${correct.join(' → ')}</span>`;
+    reveal.classList.remove('hidden');
+    reveal.innerHTML=cv.innerHTML;
+    STATE.qi++;
+    const isLast = STATE.qi >= items.length;
+    nav.innerHTML=isLast ? `<button class="btn" onclick="showResult()">Finish</button>` : `<button class="btn" onclick="continueToNext()">Continue</button>`;
+  }
+
+  function renderCompare(a, b, category){
+    const row=document.createElement('div');
+    row.className='compare-row';
+    [a,b].forEach(it=>{
+      const card=document.createElement('div');
+      card.className='compare-card';
+      card.innerHTML=`<div style="font-size:1.2rem;margin-bottom:0.5rem">${it.name}</div>`;
+      card.onclick=()=>checkCompare(it===a, card);
+      row.appendChild(card);
+    });
+    opts.appendChild(row);
+  }
+
+  function checkCompare(pickedA, pickedCard){
+    const {category} = STATE;
+    const cards = opts.querySelectorAll('.compare-card');
+    cards.forEach(c=>{c.style.pointerEvents='none';});
+    const pickedIdx = pickedA ? 0 : 1;
+    const otherIdx = pickedA ? 1 : 0;
+    // Determine values
+    const allItems = items;
+    const pickedName = pickedCard.querySelector('div:first-child').textContent;
+    const otherName = cards[otherIdx].querySelector('div:first-child').textContent;
+    const pickedItem = allItems.find(x=>x.name===pickedName);
+    const otherItem = allItems.find(x=>x.name===otherName);
+    const correctIdx = (pickedItem[category.key] >= otherItem[category.key]) ? pickedIdx : otherIdx;
+    if(pickedIdx===correctIdx){ STATE.score++; pickedCard.className='compare-card correct'; fb.textContent='Correct!'; fb.className='feedback correct'; }
+    else { pickedCard.className='compare-card wrong'; cards[correctIdx].className='compare-card correct'; fb.textContent='Wrong.'; fb.className='feedback wrong'; }
+    // Reveal correct answer
+    const cv=document.createElement('div');
+    cv.className='reveal-answer';
+    const correctName = cards[correctIdx].querySelector('div:first-child').textContent;
+    cv.innerHTML=`<span class="label">Bigger ${category.label}:</span> <span class="value">${correctName}</span>`;
+    reveal.classList.remove('hidden');
+    reveal.innerHTML=cv.innerHTML;
+    STATE.qi++;
+    const isLast = STATE.qi >= items.length;
+    nav.innerHTML=isLast ? `<button class="btn" onclick="showResult()">Finish</button>` : `<button class="btn" onclick="continueToNext()">Continue</button>`;
+  }
+
+  function showResult(){
+    qc.innerHTML='';
+    opts.innerHTML='';
+    st.classList.add('hidden');
+    fb.textContent='';
+    reveal.classList.add('hidden');
+    nav.innerHTML='';
+    res.classList.remove('hidden');
+    sc.textContent=`${STATE.score}/${items.length}`;
+    msg.textContent=STATE.score===items.length?'Perfect!':STATE.score>=items.length/2?'Good!':'Practice more!';
+  }
+</script>
+</body>
+</html>

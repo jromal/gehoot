@@ -1,0 +1,88 @@
+#:kivy 2.0.0
+#:import translate controller.classes.translate
+#:import convert_font_size controller.classes.convert_font_size
+
+
+############################################
+# Class object for Game Selections
+<SelectionScreen>:
+
+    # Vertical Layout with different boxes inside 
+    MDBoxLayout:
+        # id: layout
+        orientation: 'vertical'
+        spacing: dp(10)
+        size_hint: 1.0, 0.95
+        pos_hint: {'center_x': .5, 'center_y': 0.5}
+
+        # Carousel for Datasets (implemented on code)
+        MDCarousel:
+            id: datasets_carousel
+            size_hint: 1.0, 1.0
+            pos_hint: {'center_x': .5, 'center_y': .5}
+            padding: dp(10)
+            spacing: dp(10)
+            loop: True
+
+        GamemodesBox:
+            id: game_modes_box
+            size_hint: 0.9, .15
+            pos_hint: {'center_x': .5, 'center_y': .5}
+        PlayButtonBox:
+            id: start_game_box
+            size_hint: 0.8, .15
+            pos_hint: {'center_x': .5, 'center_y': .5}
+
+
+
+############################################
+# Game Modes Box
+<GamemodesBox@MDBoxLayout>
+    orientation: 'horizontal'
+    padding: '5dp'
+    spacing: '10dp'
+
+    SelectionButton:
+        game_mode: 0
+        value_game_mode: 0
+        icon: ''
+        text: ''
+        on_release: root.parent.parent.set_game_mode(0)
+
+    SelectionButton:
+        game_mode: 1
+        value_game_mode: 1
+        icon: ''
+        text: ''
+        on_release: root.parent.parent.set_game_mode(1)
+
+    SelectionButton:
+        game_mode: 2
+        value_game_mode: 2
+        icon: ''
+        text: ''
+        on_release: root.parent.parent.set_game_mode(2)
+
+############################################
+# Play Button
+<PlayButtonBox@MDBoxLayout>:
+    orientation: 'vertical'
+    padding: '5dp'
+    spacing: '10dp'
+    MDFillRoundFlatButton: 
+        # id: play_button
+        size_hint: 0.6, .5
+        pos_hint: {'center_x': .5, 'center_x': 0.5}
+        # on_release: root.parent.parent.play_game()
+        on_release: app.screen_manager.current_screen.play_game()
+        text: f'{translate(text="PLAY")}'
+#        font_style: 'H6'
+        font_style: convert_font_size(20, 7, self.text)
+        md_bg_color: app.theme_cls.primary_dark
+        # icon: 'animation-play'
+
+<SelectionButton@MDFillRoundFlatIconButton>:
+    size_hint: 1.0, .8
+    md_bg_color: app.theme_cls.accent_color
+    font_style: 'Body1'
+

@@ -1,0 +1,207 @@
+﻿Code;Elevation (m);Description
+CN;8848 ;China
+NP;8848 ;Nepal
+PK;8611 ;Pakistan
+IN;8586 ;India
+BT;7570 ;Bhutan
+TJ;7495 ;Tajikistan
+AF;7492 ;Afghanistan
+KG;7439 ;Kyrgyzstan
+KZ;7010 ;Kazakhstan
+AR;6960 ;Argentina
+CL;6893 ;Chile
+PE;6768 ;Peru
+BO;6542 ;Bolivia
+EC;6267 ;Ecuador
+US;6190.5 ;United States of America
+CA;5959 ;Canada
+TZ;5892 ;Tanzania
+MM;5881 ;Myanmar
+CO;5700 ;Colombia
+RU;5642 ;Russia
+MX;5636 ;Mexico
+IR;5610 ;Iran
+GE;5201 ;Georgia
+KE;5199 ;Kenya
+TR;5137 ;Turkey
+CD;5109 ;Democratic Republic of the Congo
+UG;5109 ;Uganda
+VE;4978 ;Venezuela
+AQ;4892 ;Antarctica
+ID;4884 ;Indonesia
+FR;4810 ;France
+IT;4810 ;Italy
+UZ;4643 ;Uzbekistan
+CH;4634 ;Switzerland
+ET;4550 ;Ethiopia
+PG;4509 ;Papua New Guinea
+RW;4507 ;Rwanda
+AZ;4485 ;Azerbaijan
+MN;4374 ;Mongolia
+GT;4220 ;Guatemala
+MA;4165 ;Morocco
+MY;4095 ;Malaysia
+AM;4090 ;Armenia
+CM;4040 ;Cameroon
+TW;3952 ;Taiwan
+CR;3820 ;Costa Rica
+AT;3798 ;Austria
+JP;3776 ;Japan
+NZ;3724 ;New Zealand
+ES;3715 ;Spain
+YE;3666 ;Yemen
+IQ;3611 ;Iraq
+LS;3482 ;Lesotho
+PA;3475 ;Panama
+ZA;3450 ;South Africa
+TD;3445 ;Chad
+SS;3187 ;South Sudan
+VN;3143 ;Vietnam
+TM;3139 ;Turkmenistan
+DO;3098 ;Dominican Republic
+LB;3088 ;Lebanon
+SD;3042 ;Sudan
+ER;3018 ;Eritrea
+OM;3009 ;Oman
+GQ;3008 ;Equatorial Guinea
+DZ;3003 ;Algeria
+MW;3002 ;Malawi
+SA;3000 ;Saudi Arabia
+BR;2995 ;Brazil
+TL;2963 ;East Timor
+DE;2962 ;Germany
+PH;2954 ;Philippines
+AD;2942 ;Andorra
+BG;2925 ;Bulgaria
+GR;2919 ;Greece
+MG;2876 ;Madagascar
+HN;2870 ;Honduras
+SI;2864 ;Slovenia
+CV;2829 ;Cape Verde
+LA;2817 ;Laos
+SY;2814 ;Syria
+GY;2772 ;Guyana
+AL;2764 ;Albania
+MK;2764 ;Macedonia
+KP;2744 ;North Korea
+SV;2730 ;El Salvador
+BI;2684 ;Burundi
+HT;2680 ;Haiti
+XK;2660 ;#N/A
+SK;2655 ;Slovakia
+EG;2629 ;Egypt
+AO;2620 ;Angola
+LI;2599 ;Liechtenstein
+ZW;2592 ;Zimbabwe
+NA;2573 ;Namibia
+TH;2565 ;Thailand
+RO;2544 ;Romania
+ME;2534 ;Montenegro
+LK;2524 ;Sri Lanka
+PL;2499 ;Poland
+NO;2469 ;Norway
+SO;2450 ;Somalia
+MZ;2436 ;Mozambique
+NG;2419 ;Nigeria
+BA;2386 ;Bosnia and Herzegovina
+KM;2360 ;Comoros
+PT;2351 ;Portugal
+SB;2335 ;Solomon Islands
+ZM;2329 ;Zambia
+LY;2267 ;Libya
+JM;2256 ;Jamaica
+AU;2228 ;Australia
+RS;2169 ;Serbia
+IS;2110 ;Iceland
+NI;2107 ;Nicaragua
+SE;2097 ;Sweden
+UA;2061 ;Ukraine
+DJ;2028 ;Djibouti
+ST;2024 ;Sao Tome and Principe
+NE;2022 ;Niger
+CU;1974 ;Cuba
+CY;1951 ;Cyprus
+KR;1950 ;South Korea
+SL;1948 ;Sierra Leone
+AE;1910 ;United Arab Emirates
+VU;1877 ;Vanuatu
+SZ;1862 ;Swaziland
+WS;1857 ;Samoa
+JO;1854 ;Jordan
+BN;1850 ;Brunei
+HR;1831 ;Croatia
+KH;1810 ;Cambodia
+CI;1752 ;Ivory Coast
+GN;1752 ;Guinea
+CZ;1603 ;Czech Republic
+TN;1544 ;Tunisia
+BW;1491 ;Botswana
+DM;1447 ;Dominica
+LR;1440 ;Liberia
+CF;1420 ;Central African Republic
+GB;1345 ;United Kingdom
+PR;1338 ;Puerto Rico
+FJ;1324 ;Fiji
+FI;1324 ;Finland
+VC;1234 ;Saint Vincent and the Grenadines
+SR;1230 ;Suriname
+IL;1208 ;Israel
+KN;1156 ;Saint Kitts and Nevis
+ML;1155 ;Mali
+BZ;1124 ;Belize
+GA;1070 ;Gabon
+BD;1052 ;Bangladesh
+IE;1038 ;Ireland
+TO;1033 ;Tonga
+PS;1030 ;Palestine
+CG;1020 ;Republic of the Congo
+HU;1014 ;Hungary
+TG;986 ;Togo
+HK;958 ;Hong Kong
+LC;950 ;Saint Lucia
+TT;940 ;Trinidad and Tobago
+MR;915 ;Mauritania
+SC;905 ;Seychelles
+NL;887 ;Netherlands
+GH;880 ;Ghana
+GF;851 ;French Guiana
+PY;842 ;Paraguay
+GD;840 ;Grenada
+MU;828 ;Mauritius
+FM;782 ;Estados Federados de
+SM;755 ;San Marino
+BF;749 ;Burkina Faso
+BE;694 ;Belgium
+BJ;658 ;Benin
+SN;648 ;Senegal
+LU;560 ;Luxembourg
+UY;514 ;Uruguay
+MD;430 ;Moldova
+GI;426 ;Gibraltar
+AG;402 ;Antigua and Barbuda
+BY;346 ;Belarus
+BB;336 ;Barbados
+EE;318 ;Estonia
+LV;312 ;Latvia
+KW;306 ;Kuwait
+GW;300 ;Guinea Bissau
+LT;294 ;Lithuania
+MT;253 ;Malta
+PW;242 ;Palau
+MO;172 ;Macao
+DK;171 ;Denmark
+SG;164 ;Singapore
+MC;161 ;Monaco
+BH;122 ;Bahrain
+QA;103 ;Qatar
+KI;81 ;Kiribati
+BM;76 ;Bermuda Islands
+VA;75 ;Vatican City State
+NR;71 ;Nauru
+GM;64 ;Gambia
+BS;63 ;Bahamas
+MH;10 ;Marshall Islands
+MV;5 ;Maldives
+TV;5 ;Tuvalu
+;;
+;;

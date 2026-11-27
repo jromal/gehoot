@@ -1,0 +1,26 @@
+[
+    { "type": "title",
+      "title": "Gehoot" },
+	  
+    {
+        "type": "string",
+        "title": "Language",
+        "desc": "Choose the application language",
+        "section": "General",
+        "key": "language"
+    },
+    {
+        "type": "boolean",
+        "title": "Ligth Mode",
+        "desc": "Activate the light mode",
+        "section": "General",
+        "key": "lightmode"
+    },
+    {
+        "type": "numeric",
+        "title": "Number of Questions",
+        "desc": "Choose the number of questions",
+        "section": "Game",
+        "key": "nr_questions"
+    }
+]

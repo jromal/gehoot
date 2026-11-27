@@ -1,0 +1,182 @@
+[
+  {
+    "id": "US",
+    "name": "United States",
+    "data": {
+      "population": 332.9,
+      "surface": 9833517,
+      "max_elevation": 4420,
+      "density": 36,
+      "flag": "flags/us.svg",
+      "silhouette": "silhouettes/us.svg"
+    }
+  },
+  {
+    "id": "CN",
+    "name": "China",
+    "data": {
+      "population": 1411.8,
+      "surface": 9596961,
+      "max_elevation": 8848,
+      "density": 147,
+      "flag": "flags/cn.svg",
+      "silhouette": "silhouettes/cn.svg"
+    }
+  },
+  {
+    "id": "IN",
+    "name": "India",
+    "data": {
+      "population": 1393.4,
+      "surface": 3287263,
+      "max_elevation": 8516,
+      "density": 464,
+      "flag": "flags/in.svg",
+      "silhouette": "silhouettes/in.svg"
+    }
+  },
+  {
+    "id": "BR",
+    "name": "Brazil",
+    "data": {
+      "population": 214.3,
+      "surface": 8515767,
+      "max_elevation": 2994,
+      "density": 25,
+      "flag": "flags/br.svg",
+      "silhouette": "silhouettes/br.svg"
+    }
+  },
+  {
+    "id": "RU",
+    "name": "Russia",
+    "data": {
+      "population": 144.4,
+      "surface": 17098242,
+      "max_elevation": 5642,
+      "density": 8,
+      "flag": "flags/ru.svg",
+      "silhouette": "silhouettes/ru.svg"
+    }
+  },
+  {
+    "id": "AU",
+    "name": "Australia",
+    "data": {
+      "population": 25.7,
+      "surface": 7692024,
+      "max_elevation": 2228,
+      "density": 3,
+      "flag": "flags/au.svg",
+      "silhouette": "silhouettes/au.svg"
+    }
+  },
+  {
+    "id": "CA",
+    "name": "Canada",
+    "data": {
+      "population": 38.2,
+      "surface": 9984670,
+      "max_elevation": 5959,
+      "density": 4,
+      "flag": "flags/ca.svg",
+      "silhouette": "silhouettes/ca.svg"
+    }
+  },
+  {
+    "id": "DE",
+    "name": "Germany",
+    "data": {
+      "population": 83.2,
+      "surface": 357022,
+      "max_elevation": 2962,
+      "density": 232,
+      "flag": "flags/de.svg",
+      "silhouette": "silhouettes/de.svg"
+    }
+  },
+  {
+    "id": "FR",
+    "name": "France",
+    "data": {
+      "population": 67.4,
+      "surface": 551695,
+      "max_elevation": 4807,
+      "density": 119,
+      "flag": "flags/fr.svg",
+      "silhouette": "silhouettes/fr.svg"
+    }
+  },
+  {
+    "id": "ES",
+    "name": "Spain",
+    "data": {
+      "population": 47.4,
+      "surface": 505990,
+      "max_elevation": 3718,
+      "density": 93,
+      "flag": "flags/es.svg",
+      "silhouette": "silhouettes/es.svg"
+    }
+  },
+  {
+    "id": "IT",
+    "name": "Italy",
+    "data": {
+      "population": 59.1,
+      "surface": 301338,
+      "max_elevation": 4749,
+      "density": 200,
+      "flag": "flags/it.svg",
+      "silhouette": "silhouettes/it.svg"
+    }
+  },
+  {
+    "id": "JP",
+    "name": "Japan",
+    "data": {
+      "population": 124.8,
+      "surface": 377975,
+      "max_elevation": 3776,
+      "density": 330,
+      "flag": "flags/jp.svg",
+      "silhouette": "silhouettes/jp.svg"
+    }
+  },
+  {
+    "id": "ZA",
+    "name": "South Africa",
+    "data": {
+      "population": 60.1,
+      "surface": 1221037,
+      "max_elevation": 3450,
+      "density": 49,
+      "flag": "flags/za.svg",
+      "silhouette": "silhouettes/za.svg"
+    }
+  },
+  {
+    "id": "AR",
+    "name": "Argentina",
+    "data": {
+      "population": 45.8,
+      "surface": 2780400,
+      "max_elevation": 6960,
+      "density": 16,
+      "flag": "flags/ar.svg",
+      "silhouette": "silhouettes/ar.svg"
+    }
+  },
+  {
+    "id": "EG",
+    "name": "Egypt",
+    "data": {
+      "population": 104.3,
+      "surface": 1001450,
+      "max_elevation": 2629,
+      "density": 101,
+      "flag": "flags/eg.svg",
+      "silhouette": "silhouettes/eg.svg"
+    }
+  }
+]

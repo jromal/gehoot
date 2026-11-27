@@ -1,0 +1,69 @@
+#:kivy 2.0.0
+
+
+############################################
+<HomeScreen>:
+
+    MDSwiper:
+        id: swiper
+        # size_hint: None, None
+        pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+        size_hint_y: None
+        height: root.height - dp(40)
+        # y: root.height - self.height - dp(20)
+        # on_swipe: self.get_current_item().ids.icon.shake()        
+
+        SwiperCard:
+
+        SwiperCard:
+
+        SwiperCard:
+
+        SwiperCard:
+
+        SwiperCard:
+
+    # MDRaisedButton:
+    #     text: "Play"
+    #     on_release: root.parent.parent.play_game()
+    #     # on_release: root.ids.screen_manager.current = 'selection_screen'
+    #     # on_release: swiper.set_current(1)
+
+
+############################################
+<MagicButton@MagicBehavior+MDIconButton>
+
+
+############################################
+<SwiperCard@MDSwiperItem>
+    # dataset_value: ''
+
+    RelativeLayout:
+        # id: layout
+
+        FitImage:
+            # id: image
+            source: "countries.png"
+            radius: [20,]
+
+        MDBoxLayout:
+            adaptive_height: True
+            spacing: "12dp"
+
+            # MagicButton:
+            #     id: icon
+            #     icon: "weather-sunny"
+            #     user_font_size: "56sp"
+            #     md_bg_color: app.theme_cls.primary_light
+            #     opposite_colors: True
+
+            # MDLabel:
+            #     id: label
+            #     text: "MDLabel"
+            #     font_style: "H5"
+            #     size_hint_y: None
+            #     height: self.texture_size[1]
+            #     pos_hint: {"center_y": .5}
+            #     md_bg_color: app.theme_cls.primary_light
+            #     opposite_colors: True
+

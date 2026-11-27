@@ -1,0 +1,25 @@
+{
+  "datasets": {
+    "countries": {
+      "label": "Countries",
+      "categories": {
+        "flag": { "type": "image", "unit": "" },
+        "silhouette": { "type": "image", "unit": "" },
+        "population": { "type": "number", "unit": "M" },
+        "surface": { "type": "number", "unit": "km²" },
+        "max_elevation": { "type": "number", "unit": "m" },
+        "density": { "type": "number", "unit": "/km²" }
+      },
+      "game_modes": ["assign", "guess", "sort", "compare"]
+    },
+    "cities": {
+      "label": "Cities",
+      "categories": {
+        "population": { "type": "number", "unit": "M" },
+        "latitude": { "type": "coordinate", "unit": "°" },
+        "longitude": { "type": "coordinate", "unit": "°" }
+      },
+      "game_modes": ["guess", "sort", "compare"]
+    }
+  }
+}

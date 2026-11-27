@@ -1,0 +1,155 @@
+#:kivy 2.0.0
+#:import translate controller.classes.translate
+#:import convert_font_size controller.classes.convert_font_size
+
+
+############################################
+# Class object for Playing a Game
+<PlayGameStandardScreen>:
+    id: standard_game
+    show_answers_button: show_answers_button
+
+    ############################################
+    # Question and Answer
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(10)
+        size_hint: 0.95, 0.95
+        pos_hint: {'center_x': .5, 'top': 1}
+
+        ############################################
+        # Title and Question
+        BoxLayout:
+            orientation: 'vertical'
+            padding: dp(10)
+            size_hint: 1.0, 0.37
+            GridLayout:        
+                cols: 2
+                rows: 1
+                padding: dp(10)
+                spacing: dp(10)
+                size_hint: 1.0, 0.12
+                pos_hint: {'center_y':.5}
+                MDFillRoundFlatButton:
+                    # Question counter (with total)
+                    id: label_question
+                    size_hint: 0.3, 1.0
+                    md_bg_color: app.theme_cls.primary_dark
+                    font_style: 'H5'
+                    halign: 'center'
+                    text: ''
+                MDFillRoundFlatButton:
+                    # Title with game details
+                    id: button_game_title
+                    size_hint: 0.7, 1.0
+                    md_bg_color: app.theme_cls.primary_dark
+                    font_style: 'H5'
+                    halign: 'center'
+                    text: 'Game mode'
+            GridLayout:        
+                cols: 1
+                rows: 1
+                # padding: dp(10)
+                # spacing: dp(10)
+                size_hint: 1.0, 0.25
+                pos_hint: {'center_y':.5, 'center_y':.5}
+                MDFillRoundFlatButton:
+                    # Question box
+                    id: question_button
+                    size_hint: 1.0, 1.0
+                    md_bg_color: app.theme_cls.accent_dark
+                    font_style: 'H5'
+                    halign: 'center'
+                    # spacing: dp(10)
+                    # pos_hint: {'center_y':.5, 'center_y':.5}
+                    text: 'Question !'
+
+
+        ############################################
+        # Answer
+        GridLayout:        
+            cols: 2
+            rows: 2
+            padding: dp(10)
+            spacing: dp(10)
+            size_hint: 1.0, 0.48
+            pos_hint: {'center_y':.5}
+            AnswerButton: 
+                # First answer
+                id: answer_button_0
+                spacing: dp(10)
+                text: 'Answer #1'
+                size_hint: 1., 0.6
+                on_release: root.set_answer(0)
+            AnswerButton: 
+                # Second answer
+                id: answer_button_1
+                spacing: dp(10)
+                text: 'Answer #2'
+                size_hint: 1., 0.6
+                on_release: root.set_answer(1)
+            AnswerButton: 
+                # Third answer
+                id: answer_button_2
+                spacing: dp(10)
+                text: 'Answer #3'
+                size_hint: 1., 0.6
+                on_release: root.set_answer(2)
+            AnswerButton: 
+                # Fourth answer
+                id: answer_button_3
+                spacing: dp(10)
+                text: 'Answer #4'
+                size_hint: 1., 0.6
+                on_release: root.set_answer(3)
+
+        ############################################
+        # Box Results & Confirm
+        GridLayout:        
+            cols: 2
+            rows: 1
+            padding: dp(10)
+            size_hint: 1.0, 0.15
+            BoxLayout:
+                orientation: 'horizontal'
+
+                MDLabel:
+                    # Counter of right questions
+                    id: label_results
+                    size_hint: .5, 1.0
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                    # md_bg_color: app.theme_cls.primary_light
+                    theme_text_color: 'Primary'
+                    font_style: 'H4'
+                    halign: 'center'
+                    # valign: 'center'
+                    text: '0 / 0'
+                MDIconButton:
+                    id: show_answers_button
+                    md_bg_color: app.theme_cls.accent_color
+                    pos_hint: {'center_x': 0., 'center_y': 0.5}
+                    icon: 'lock-question'
+                    on_release: root.show_answers_data()
+                    disabled: True
+                MDLabel:
+                    size_hint: .1, 1.0
+                    pos_hint: {'center_x': 0.1, 'center_y': 0.5}
+                MDFillRoundFlatButton: 
+                    # OK button
+                    id: answer_confirm_button
+                    size_hint: 0.4, 1.0
+                    pos_hint: {'center_x': 0.8, 'center_y': 0.5}
+                    md_bg_color: app.theme_cls.primary_dark
+                    text: 'OK'
+                    # font_style: 'H5'
+                    font_style: convert_font_size(24, 2, self.text)
+                    # halign: 'center'
+                    on_release: root.confirm_answer()
+
+# Button for answers
+<AnswerButton@MDFillRoundFlatButton>:
+    font_style: 'H6'
+    halign: 'center'
+    md_bg_color: app.theme_cls.accent_color
+    size_hint: 1.0, 1.0
+

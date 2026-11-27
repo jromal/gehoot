@@ -1,0 +1,246 @@
+﻿Code;Longitude;City Name
+TV_Funafuti;179.21670;Funafuti
+NZ_Auckland;174.78330;Auckland
+AU_Brisbane;153.02810;Brisbane
+AU_Sydney;151.20940;Sydney
+AU_Melbourne;144.96310;Melbourne
+GU_Hagta;144.75040;Hagåtña
+JP_Sapporo;141.35440;Sapporo
+JP_Tokyo;139.69220;Tokyo
+JP_Yokohama;139.63330;Yokohama
+AU_Adelaide;138.60110;Adelaide
+JP_Nagoya;136.93330;Nagoya
+JP_Kyoto;135.76690;Kyōto
+JP_Osaka;135.50190;Ōsaka
+JP_Kobe;135.18300;Kōbe
+JP_Hiroshima;132.45530;Hiroshima
+KR_Seoul;127.00000;Seoul
+KP_Pyongyang;125.73000;Pyongyang
+TW_Taipei;121.53190;Taipei
+CN_Shanghai;121.46670;Shanghai
+PH_Manila;120.97720;Manila
+CN_Beijing;116.39140;Beijing
+AU_Perth;115.85890;Perth
+HK_Hong Kong;114.18500;Hong Kong
+ID_Bandung;107.56670;Bandung
+MN_Ulaanbaatar;106.91720;Ulaanbaatar
+ID_Jakarta;106.84510;Jakarta
+VN_Ho Chi Minh City;106.63330;Ho Chi Minh City
+VN_Hanoi;105.84120;Hanoi
+KH_Phnom Penh;104.92100;Phnom Penh
+SG_Singapore;103.80000;Singapore
+MY_Kuala Lumpur;101.69530;Kuala Lumpur
+TH_Bangkok;100.51670;Bangkok
+ID_Medan;98.66670;Medan
+MM_Rangoon;96.15000;Rangoon
+MM_Mandalay;96.08690;Mandalay
+BD_Dhaka;90.39610;Dhaka
+IN_Kolkata;88.33780;Kolkāta
+NP_Kathmandu;85.36670;Kathmandu
+IN_Varanasi;83.01280;Vārānasi
+RU_Novosibirsk;82.91670;Novosibirsk
+IN_Chennai;80.27500;Chennai
+LK_Colombo;79.83330;Colombo
+IN_Agra;78.02000;Āgra
+IN_Bangalore;77.59800;Bangalore
+IN_Delhi;77.23000;Delhi
+KZ_Almaty;76.90000;Almaty
+KG_Bishkek;74.56670;Bishkek
+PK_Lahore;74.34360;Lahore
+RU_Omsk;73.38330;Omsk
+PK_Islamabad;73.03690;Islamabad
+IN_Mumbai;72.83330;Mumbai
+KZ_Nur-Sultan;71.43330;Nur-Sultan
+UZ_Tashkent;69.26670;Tashkent
+AF_Kabul;69.16580;Kabul
+TJ_Dushanbe;68.78640;Dushanbe
+PK_Karachi;67.01000;Karachi
+RU_Yekaterinburg;60.61280;Yekaterinburg
+OM_Muscat;58.59220;Muscat
+RU_Ufa;55.96670;Ufa
+AE_Dubai;55.30940;Dubai
+AE_Abu Dhabi;54.36860;Abu Dhabi
+IR_Esfahan;51.66750;Eşfahān
+QA_Doha;51.53330;Doha
+IR_Tehran;51.41670;Tehran
+RU_Samara;50.11670;Samara
+AZ_Baku;49.83520;Baku
+MG_Antananarivo;47.52140;Antananarivo
+SA_Riyadh;46.71000;Riyadh
+SO_Mogadishu;45.34250;Mogadishu
+GE_Tbilisi;44.79250;Tbilisi
+AM_Yerevan;44.51440;Yerevan
+IQ_Baghdad;44.41670;Baghdad
+YE_Sanaa;44.20000;Sanaa
+RU_Nizhniy Novgorod;44.00750;Nizhniy Novgorod
+SA_Mecca;39.82610;Mecca
+SA_Medina;39.60000;Medina
+TZ_Dar es Salaam;39.28330;Dar es Salaam
+SA_Jeddah;39.17280;Jeddah
+ER_Asmara;38.91670;Asmara
+ET_Addis Ababa;38.73690;Addis Ababa
+RU_Moscow;37.61780;Moscow
+SY_Aleppo;37.15000;Aleppo
+KE_Nairobi;36.81720;Nairobi
+SY_Damascus;36.29190;Damascus
+JO_Amman;35.93330;Amman
+LB_Beirut;35.51310;Beirut
+IL_Jerusalem;35.21670;Jerusalem
+MW_Lilongwe;33.78330;Lilongwe
+TR_Ankara;32.85000;Ankara
+UG_Kampala;32.58110;Kampala
+MZ_Maputo;32.57640;Maputo
+SD_Khartoum;32.52650;Khartoum
+EG_Cairo;31.23940;Cairo
+EG_Giza;31.21180;Giza
+ZW_Harare;31.05220;Harare
+ZA_Durban;31.02500;Durban
+UA_Kyiv;30.52360;Kyiv
+RU_St. Petersburg;30.31670;St. Petersburg
+EG_Alexandria;29.91670;Alexandria
+TR_Bursa;29.06670;Bursa
+TR_Istanbul;28.96030;Istanbul
+MD_Chisinau;28.85750;Chisinau
+ZM_Lusaka;28.28330;Lusaka
+ZA_Pretoria;28.18810;Pretoria
+ZA_Johannesburg;28.04160;Johannesburg
+BY_Minsk;27.56180;Minsk
+TR_Izmir;27.13840;İzmir
+RO_Bucharest;26.08330;Bucharest
+ZA_Port Elizabeth;25.60000;Port Elizabeth
+LT_Vilnius;25.28330;Vilnius
+FI_Helsinki;24.93420;Helsinki
+LV_Riga;24.10690;Riga
+GR_Athens;23.71610;Athens
+BG_Sofia;23.32410;Sofia
+PL_Warsaw;21.03330;Warsaw
+RS_Belgrade;20.46670;Belgrade
+HU_Budapest;19.04080;Budapest
+CF_Bangui;18.56280;Bangui
+ZA_Cape Town;18.42500;Cape Town
+SE_Stockholm;18.06860;Stockholm
+SK_Bratislava;17.11280;Bratislava
+AT_Vienna;16.37310;Vienna
+HR_Zagreb;15.95000;Zagreb
+CD_Kinshasa;15.31390;Kinshasa
+CG_Brazzaville;15.28330;Brazzaville
+MT_Valletta;14.51250;Valletta
+CZ_Prague;14.41670;Prague
+IT_Naples;14.25000;Naples
+DE_Berlin;13.38330;Berlin
+IT_Palermo;13.36130;Palermo
+AO_Luanda;13.23440;Luanda
+LY_Tripoli;13.18750;Tripoli
+DK_Copenhagen;12.56350;Copenhagen
+IT_Rome;12.48280;Rome
+SM_San Marino;12.44840;San Marino
+DE_Munich;11.57550;Munich
+CM_Yaounde;11.51810;Yaoundé
+NO_Oslo;10.75280;Oslo
+TN_Tunis;10.18000;Tunis
+DE_Hamburg;10.00000;Hamburg
+CM_Douala;9.70000;Douala
+IT_Milan;9.19000;Milan
+DE_Stuttgart;9.17750;Stuttgart
+DE_Bremen;8.79750;Bremen
+DE_Frankfurt;8.67970;Frankfurt
+IT_Turin;7.70000;Turin
+NG_Abuja;7.49140;Abuja
+MC_Monaco;7.40690;Monaco
+DE_Cologne;6.95780;Cologne
+NG_Benin City;5.61450;Benin City
+FR_Marseille;5.37000;Marseille
+NL_Amsterdam;4.91660;Amsterdam
+NL_Rotterdam;4.48000;Rotterdam
+BE_Brussels;4.35170;Brussels
+NG_Ibadan;3.91670;Ibadan
+NG_Lagos;3.40000;Lagos
+DZ_Algiers;3.05860;Algiers
+FR_Paris;2.35220;Paris
+ES_Barcelona;2.17690;Barcelona
+AD_Andorra la Vella;1.50000;Andorra la Vella
+GB_London;-0.12750;London
+GH_Accra;-0.18700;Accra
+ES_Valencia;-0.37500;Valencia
+DZ_Oran;-0.63310;Oran
+BF_Ouagadougou;-1.53530;Ouagadougou
+GB_Birmingham;-1.90250;Birmingham
+ES_Madrid;-3.69190;Madrid
+CI_Abidjan;-4.02670;Abidjan
+GB_Glasgow;-4.25140;Glasgow
+ES_Sevilla;-5.97310;Sevilla
+IE_Dublin;-6.26580;Dublin
+MA_Rabat;-6.83610;Rabat
+MA_Casablanca;-7.62000;Casablanca
+ML_Bamako;-7.99220;Bamako
+PT_Lisbon;-9.16040;Lisbon
+LR_Monrovia;-10.80470;Monrovia
+SL_Freetown;-13.23310;Freetown
+GN_Conakry;-13.71220;Conakry
+SN_Dakar;-17.45720;Dakar
+BR_Recife;-34.88080;Recife
+BR_Fortaleza;-38.52750;Fortaleza
+BR_Rio de Janeiro;-43.19640;Rio de Janeiro
+BR_Belo Horizonte;-43.94780;Belo Horizonte
+BR_Sao Luis;-44.30280;São Luís
+BR_Sao Paulo;-46.63390;São Paulo
+BR_Brasilia;-48.07730;Brasília
+BR_Belem;-48.50390;Belém
+BR_Goiania;-49.25390;Goiânia
+BR_Curitiba;-49.27190;Curitiba
+BR_Porto Alegre;-51.23000;Porto Alegre
+UY_Montevideo;-56.16670;Montevideo
+PY_Asuncion;-57.63330;Asunción
+AR_Buenos Aires;-58.38190;Buenos Aires
+BR_Manaus;-60.01670;Manaus
+BO_Santa Cruz;-63.19750;Santa Cruz
+AR_Cordoba;-64.18330;Córdoba
+VE_Caracas;-66.93330;Caracas
+VE_Valencia;-68.00000;Valencia
+BO_La Paz;-68.14750;La Paz
+DO_Santo Domingo;-69.89330;Santo Domingo
+CL_Santiago;-70.66670;Santiago
+US_Boston;-71.08460;Boston
+VE_Maracaibo;-71.63330;Maracaibo
+HT_Port-au-Prince;-72.33860;Port-au-Prince
+CA_Montreal;-73.56170;Montréal
+US_New York;-73.92490;New York
+CO_Bogota;-74.07050;Bogotá
+CO_Barranquilla;-74.80000;Barranquilla
+US_Philadelphia;-75.13390;Philadelphia
+CO_Medellin;-75.57480;Medellín
+CA_Ottawa;-75.69500;Ottawa
+CO_Cali;-76.51970;Cali
+JM_Kingston;-76.79310;Kingston
+US_Washington;-77.01630;Washington
+PE_Lima;-77.03330;Lima
+EC_Quito;-78.50970;Quito
+CA_Toronto;-79.37330;Toronto
+PA_Panama City;-79.50000;Panama City
+EC_Guayaquil;-79.88330;Guayaquil
+US_Miami;-80.21020;Miami
+CU_Havana;-82.35890;Havana
+US_Detroit;-83.10240;Detroit
+US_Indianapolis;-86.14580;Indianapolis
+NI_Managua;-86.26670;Managua
+HN_Tegucigalpa;-87.20670;Tegucigalpa
+US_Chicago;-87.68620;Chicago
+GT_Guatemala City;-90.52520;Guatemala City
+US_Houston;-95.38890;Houston
+US_Dallas;-96.76620;Dallas
+US_Austin;-97.75220;Austin
+MX_Puebla;-98.18330;Puebla
+MX_Mexico City;-99.13330;Mexico City
+MX_Monterrey;-100.30000;Monterrey
+US_Odessa;-102.34060;Odessa
+MX_Guadalajara;-103.34750;Guadalajara
+MX_Zapopan;-103.40000;Zapopan
+MX_Juarez;-106.48700;Juárez
+US_Phoenix;-112.08910;Phoenix
+CA_Edmonton;-113.49030;Edmonton
+CA_Calgary;-114.06670;Calgary
+US_Las Vegas;-115.26540;Las Vegas
+US_San Diego;-117.12250;San Diego
+US_Los Angeles;-118.40680;Los Angeles
+US_San Francisco;-122.44300;San Francisco
+CA_Vancouver;-123.10000;Vancouver

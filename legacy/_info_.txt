@@ -1,0 +1,103 @@
+############################################
+# How to setup the environment (gehoot)
+############################################
+* Install Miniconda latest windows from https://docs.conda.io/en/latest/miniconda.html
+* Update conda with $:conda update conda
+* Create a new environment with python:
+conda create --name gehoot python=3.8.1 
+
+* Activate the environment with:
+conda activate gehoot
+
+* Kivy and Buildozer instructions
+https://kivy.org/doc/stable/
+https://buildozer.readthedocs.io/en/latest/ and https://pypi.org/project/buildozer/
+https://github.com/kivy/python-for-android
+
+
+
+***********************************************
+*** Packages to install on environment (Windows)
+***********************************************
+
+*** base installation: kivy
+conda update conda
+conda install kivy -c conda-forge
+* pip install kivymd
+pip install https://github.com/kivymd/KivyMD/archive/master.zip
+pip install kivmob
+
+
+************************************
+*** on Ubuntu-20.04 on WSL
+************************************
+
+************************************
+*** Install Miniconda ***
+*** https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html
+------------------------------------
+* download https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+* bash Miniconda3-latest-Linux-x86_64.sh
+conda update conda
+conda create --name gehoot python=3.8.1 
+conda activate gehoot
+
+* add following to ~/.bashrc
+# >>> Start JRM
+PATH=$PATH:~/.local/bin/ 
+conda activate gehoot
+cd gehoot
+# <<< End JRM
+
+
+************************************
+*** Install kivy (on the virtual environment) ***
+------------------------------------
+
+conda update conda
+conda install kivy -c conda-forge
+* pip install kivymd
+pip install https://github.com/kivymd/KivyMD/archive/master.zip
+pip install kivmob
+
+
+************************************
+*** Install buildozer ***
+------------------------------------
+* on the conda virtual environement
+
+pip install buildozer
+
+sudo apt update
+sudo apt install python3-setuptools
+sudo apt install -y autoconf automake build-essential ccache cmake gettext git libffi-dev libltdl-dev libtool openjdk-8-jdk patch pkg-config python3-pip sudo zip unzip zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5  libssl-dev lld libsdl2-ttf-dev python3-sdl2 libsdl2-dev libsdl2-ttf-dev  sqlite3
+
+sudo apt-get install cython
+pip install --upgrade Cython virtualenv
+* pip install --upgrade Cython virtualenv pyjnius setuptools
+
+
+************************************
+*** How to use Buildozer
+------------------------------------
+https://buildozer.readthedocs.io/en/latest/installation.html
+
+# Create Spec file
+buildozer init
+
+# buildozer target command
+buildozer android clean
+buildozer android update
+buildozer android deploy
+buildozer android debug
+buildozer android release
+
+# or all in one (compile in debug, deploy on device)
+buildozer android debug deploy
+
+# set the default command if nothing set
+buildozer setdefault android debug deploy run logcat
+
+
+720 x 1232 (96dpi)
+800 x 1184 (96dpi)

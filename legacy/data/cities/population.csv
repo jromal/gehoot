@@ -1,0 +1,246 @@
+﻿Code;Population (millions);City Name
+JP_Tokyo;37.9770;Tokyo
+ID_Jakarta;34.5400;Jakarta
+IN_Delhi;29.6170;Delhi
+IN_Mumbai;23.3550;Mumbai
+PH_Manila;23.0880;Manila
+CN_Shanghai;22.1200;Shanghai
+BR_Sao Paulo;22.0460;São Paulo
+KR_Seoul;21.7940;Seoul
+MX_Mexico City;20.9960;Mexico City
+CN_Beijing;19.4330;Beijing
+EG_Cairo;19.3720;Cairo
+US_New York;18.7132;New York
+IN_Kolkata;17.5600;Kolkāta
+RU_Moscow;17.1250;Moscow
+TH_Bangkok;17.0660;Bangkok
+AR_Buenos Aires;16.1570;Buenos Aires
+BD_Dhaka;15.4430;Dhaka
+NG_Lagos;15.2790;Lagos
+TR_Istanbul;15.1540;Istanbul
+JP_Osaka;14.9770;Ōsaka
+PK_Karachi;14.8350;Karachi
+IN_Bangalore;13.7070;Bangalore
+IR_Tehran;13.6330;Tehran
+CD_Kinshasa;13.5280;Kinshasa
+VN_Ho Chi Minh City;13.3120;Ho Chi Minh City
+US_Los Angeles;12.7508;Los Angeles
+BR_Rio de Janeiro;12.2720;Rio de Janeiro
+IN_Chennai;11.3240;Chennai
+PK_Lahore;11.0210;Lahore
+FR_Paris;11.0200;Paris
+GB_London;10.9790;London
+PE_Lima;9.8480;Lima
+CO_Bogota;9.4640;Bogotá
+JP_Nagoya;9.1130;Nagoya
+US_Chicago;8.6042;Chicago
+AO_Luanda;8.4170;Luanda
+MY_Kuala Lumpur;8.2850;Kuala Lumpur
+VN_Hanoi;7.7850;Hanoi
+HK_Hong Kong;7.3470;Hong Kong
+SD_Khartoum;7.2820;Khartoum
+CL_Santiago;7.0070;Santiago
+SA_Riyadh;6.8810;Riyadh
+TZ_Dar es Salaam;6.6980;Dar es Salaam
+US_Miami;6.4455;Miami
+IQ_Baghdad;5.7960;Baghdad
+SG_Singapore;5.7450;Singapore
+US_Dallas;5.7439;Dallas
+US_Philadelphia;5.6493;Philadelphia
+KE_Nairobi;5.5450;Nairobi
+TR_Ankara;5.5040;Ankara
+US_Houston;5.4643;Houston
+MM_Rangoon;5.4300;Rangoon
+CA_Toronto;5.4295;Toronto
+US_Washington;5.3792;Washington
+RU_St. Petersburg;5.3519;St. Petersburg
+AU_Sydney;5.3122;Sydney
+MX_Guadalajara;5.2530;Guadalajara
+BR_Belo Horizonte;5.1590;Belo Horizonte
+AU_Melbourne;5.0782;Melbourne
+CI_Abidjan;4.9800;Abidjan
+EG_Alexandria;4.8700;Alexandria
+US_Boston;4.6883;Boston
+ES_Barcelona;4.5880;Barcelona
+ZA_Johannesburg;4.4348;Johannesburg
+MA_Casablanca;4.3700;Casablanca
+TR_Izmir;4.3205;İzmir
+MX_Monterrey;4.2950;Monterrey
+US_Phoenix;4.2197;Phoenix
+JO_Amman;4.0075;Amman
+SA_Jeddah;3.9760;Jeddah
+JP_Yokohama;3.7488;Yokohama
+AF_Kabul;3.6780;Kabul
+DE_Berlin;3.6448;Berlin
+US_San Francisco;3.5923;San Francisco
+CA_Montreal;3.5196;Montréal
+US_Detroit;3.5061;Detroit
+DZ_Algiers;3.4158;Algiers
+ES_Madrid;3.2661;Madrid
+US_San Diego;3.2201;San Diego
+BO_Santa Cruz;3.1517;Santa Cruz
+ET_Addis Ababa;3.0410;Addis Ababa
+EG_Giza;3.0215;Giza
+BR_Brasilia;3.0153;Brasília
+UA_Kyiv;2.9670;Kyiv
+YE_Sanaa;2.9570;Sanaa
+TR_Bursa;2.9014;Bursa
+GB_Birmingham;2.8973;Birmingham
+IT_Rome;2.8728;Rome
+BO_La Paz;2.8675;La Paz
+KP_Pyongyang;2.8630;Pyongyang
+EC_Guayaquil;2.7237;Guayaquil
+TW_Taipei;2.6846;Taipei
+NG_Ibadan;2.6280;Ibadan
+MG_Antananarivo;2.6100;Antananarivo
+DO_Santo Domingo;2.5818;Santo Domingo
+CO_Medellin;2.5294;Medellín
+AU_Brisbane;2.5142;Brisbane
+AE_Dubai;2.5027;Dubai
+CO_Cali;2.4715;Cali
+BR_Fortaleza;2.4522;Fortaleza
+GT_Guatemala City;2.4502;Guatemala City
+CM_Douala;2.4469;Douala
+CM_Yaounde;2.4405;Yaoundé
+UZ_Tashkent;2.4241;Tashkent
+ID_Bandung;2.3949;Bandung
+GH_Accra;2.2914;Accra
+CA_Vancouver;2.2648;Vancouver
+ID_Medan;2.2106;Medan
+AZ_Baku;2.1818;Baku
+CU_Havana;2.1417;Havana
+KH_Phnom Penh;2.1294;Phnom Penh
+SO_Mogadishu;2.1200;Mogadishu
+US_Las Vegas;2.1042;Las Vegas
+AU_Perth;2.0595;Perth
+BY_Minsk;2.0206;Minsk
+EC_Quito;2.0114;Quito
+ML_Bamako;2.0091;Bamako
+JP_Sapporo;1.9588;Sapporo
+VE_Caracas;1.9439;Caracas
+RO_Bucharest;1.8834;Bucharest
+BR_Curitiba;1.8794;Curitiba
+PY_Asuncion;1.8700;Asunción
+DE_Hamburg;1.8412;Hamburg
+AT_Vienna;1.8406;Vienna
+SY_Aleppo;1.8341;Aleppo
+CG_Brazzaville;1.8270;Brazzaville
+KZ_Almaty;1.8068;Almaty
+JP_Kyoto;1.8050;Kyōto
+BR_Manaus;1.8020;Manaus
+CO_Barranquilla;1.7980;Barranquilla
+PL_Warsaw;1.7907;Warsaw
+IR_Esfahan;1.7561;Eşfahān
+SY_Damascus;1.7540;Damascus
+HU_Budapest;1.7523;Budapest
+ZM_Lusaka;1.7430;Lusaka
+SA_Mecca;1.7000;Mecca
+US_Austin;1.6873;Austin
+GN_Conakry;1.6679;Conakry
+UG_Kampala;1.6596;Kampala
+MA_Rabat;1.6280;Rabat
+BF_Ouagadougou;1.6270;Ouagadougou
+ZW_Harare;1.6060;Harare
+RU_Novosibirsk;1.6029;Novosibirsk
+US_Indianapolis;1.5890;Indianapolis
+IN_Agra;1.5857;Āgra
+MX_Puebla;1.5763;Puebla
+BR_Recife;1.5550;Recife
+VE_Maracaibo;1.5515;Maracaibo
+JP_Kobe;1.5229;Kōbe
+BR_Porto Alegre;1.4849;Porto Alegre
+VE_Valencia;1.4844;Valencia
+DE_Munich;1.4715;Munich
+RU_Yekaterinburg;1.4688;Yekaterinburg
+NZ_Auckland;1.4678;Auckland
+OM_Muscat;1.4214;Muscat
+MN_Ulaanbaatar;1.3963;Ulaanbaatar
+BR_Goiania;1.3936;Goiânia
+BR_Belem;1.3934;Belém
+RS_Belgrade;1.3787;Belgrade
+PK_Islamabad;1.3650;Islamabad
+BG_Sofia;1.3551;Sofia
+IT_Milan;1.3516;Milan
+AU_Adelaide;1.3458;Adelaide
+AR_Cordoba;1.3296;Córdoba
+CZ_Prague;1.3243;Prague
+MX_Juarez;1.3210;Juárez
+UY_Montevideo;1.3191;Montevideo
+QA_Doha;1.3129;Doha
+JP_Hiroshima;1.3066;Hiroshima
+RU_Nizhniy Novgorod;1.2641;Nizhniy Novgorod
+CA_Calgary;1.2392;Calgary
+NG_Abuja;1.2359;Abuja
+MM_Mandalay;1.2255;Mandalay
+ES_Sevilla;1.2120;Sevilla
+TN_Tunis;1.2000;Tunis
+IN_Varanasi;1.1985;Vārānasi
+MZ_Maputo;1.1916;Maputo
+NG_Benin City;1.1900;Benin City
+SA_Medina;1.1808;Medina
+RU_Omsk;1.1784;Omsk
+IE_Dublin;1.1732;Dublin
+RU_Samara;1.1697;Samara
+MX_Zapopan;1.1558;Zapopan
+SN_Dakar;1.1461;Dakar
+HN_Tegucigalpa;1.1265;Tegucigalpa
+LY_Tripoli;1.1260;Tripoli
+GE_Tbilisi;1.1180;Tbilisi
+RU_Ufa;1.1156;Ufa
+DE_Cologne;1.0857;Cologne
+DK_Copenhagen;1.0850;Copenhagen
+KZ_Nur-Sultan;1.0784;Nur-Sultan
+AM_Yerevan;1.0758;Yerevan
+BR_Sao Luis;1.0739;São Luís
+CA_Edmonton;1.0626;Edmonton
+NL_Amsterdam;1.0310;Amsterdam
+NI_Managua;1.0288;Managua
+KG_Bishkek;1.0272;Bishkek
+LR_Monrovia;1.0218;Monrovia
+NL_Rotterdam;1.0050;Rotterdam
+AE_Abu Dhabi;1.0000;Abu Dhabi
+CA_Ottawa;0.9896;Ottawa
+HT_Port-au-Prince;0.9873;Port-au-Prince
+GB_Glasgow;0.9853;Glasgow
+NP_Kathmandu;0.9755;Kathmandu
+SE_Stockholm;0.9726;Stockholm
+IT_Naples;0.9722;Naples
+ER_Asmara;0.9630;Asmara
+SL_Freetown;0.9510;Freetown
+IL_Jerusalem;0.9194;Jerusalem
+PA_Panama City;0.8807;Panama City
+IT_Turin;0.8710;Turin
+FR_Marseille;0.8700;Marseille
+DZ_Oran;0.8520;Oran
+ES_Valencia;0.7943;Valencia
+HR_Zagreb;0.7900;Zagreb
+MW_Lilongwe;0.7815;Lilongwe
+TJ_Dushanbe;0.7800;Dushanbe
+DE_Frankfurt;0.7531;Frankfurt
+LK_Colombo;0.7530;Colombo
+ZA_Pretoria;0.7417;Pretoria
+CF_Bangui;0.7344;Bangui
+DE_Bremen;0.7249;Bremen
+LV_Riga;0.6985;Riga
+NO_Oslo;0.6935;Oslo
+MD_Chisinau;0.6859;Chisinau
+IT_Palermo;0.6744;Palermo
+GR_Athens;0.6640;Athens
+FI_Helsinki;0.6420;Helsinki
+DE_Stuttgart;0.6348;Stuttgart
+ZA_Durban;0.5951;Durban
+JM_Kingston;0.5800;Kingston
+LT_Vilnius;0.5741;Vilnius
+PT_Lisbon;0.5067;Lisbon
+ZA_Cape Town;0.4337;Cape Town
+SK_Bratislava;0.4296;Bratislava
+LB_Beirut;0.3614;Beirut
+ZA_Port Elizabeth;0.3124;Port Elizabeth
+BE_Brussels;0.1851;Brussels
+US_Odessa;0.1560;Odessa
+MC_Monaco;0.0364;Monaco
+AD_Andorra la Vella;0.0222;Andorra la Vella
+MT_Valletta;0.0064;Valletta
+TV_Funafuti;0.0060;Funafuti
+SM_San Marino;0.0040;San Marino
+GU_Hagta;0.0011;Hagåtña

@@ -1,0 +1,45 @@
+#:kivy 2.0.0
+
+# Main Layout is a Navigation Layout
+MDNavigationLayout:
+
+    # Screen Manager: with a single Screen and boxlayout ...
+    # that contains the Toolbar and main Screen Manager
+    ScreenManager:
+        MDScreen:
+            MDBoxLayout:
+                orientation: 'vertical'
+
+                # Toolbar on the upper part of the screen
+                MDToolbar:
+                    title: app.title
+                    elevation: 10                   
+                    left_action_items: 
+                        [['menu', lambda x: nav_drawer.set_state("open")]]
+                    right_action_items: 
+                        [['application-settings', lambda x: app.callback_settings()], \
+                        ['animation-play', lambda x: app.callback_play()], \
+                        ['step-backward', lambda x: app.callback_exit()]]
+
+                # Main ScreenManager
+                ScreenManager:
+                    id: screen_manager
+                    size_hint: 1.0, 1.0
+
+    # Lateral Navigation panel or drawer
+    MDNavigationDrawer:
+        id: nav_drawer
+
+        BoxLayout:
+            orientation: 'vertical'
+            padding: dp(10)
+            spacing: dp(10)
+
+            Image:
+                keep_ratio: True
+                # size_hint_y: .3
+                source: "assets/icon.png"
+
+            ScrollView:
+                MDList:
+                    id: nav_list

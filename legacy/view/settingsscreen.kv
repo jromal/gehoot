@@ -1,0 +1,125 @@
+#:kivy 2.0.0
+#:import translate controller.classes.translate
+
+
+############################################
+# Class object for Settings Screen
+<SettingsScreen>:
+    MDFloatLayout:
+
+        # Switch them style (Ligth vs. Dark)
+        MDLabel:
+            text: f'{translate(text="theme")}'
+            theme_text_color: 'Primary'
+            pos_hint: {"x": .1, "center_y": 0.92}
+            size_hint: .35, 0.08
+        MDFillRoundFlatButton:
+            md_bg_color: app.theme_cls.accent_color
+            text: f'{translate(text="switch")}'
+            pos_hint: {"x": .5, "center_y": 0.92}
+            size_hint: .25, 0.05
+            on_release: root.select_theme()
+        MDIconButton:
+            md_bg_color: app.theme_cls.accent_color
+            pos_hint: {"x": .8, "center_y": 0.92}
+            icon: 'format-clear'
+            on_release: root.set_default_theme()
+
+        # Font Scale Factor
+        MDLabel:
+            text: f'{translate(text="font_scale")}'
+            theme_text_color: 'Primary'
+            pos_hint: {"x": .1, "center_y": 0.84}
+            size_hint: .35, 0.08
+        MDSlider:
+            # theme_thumb_color: app.theme_cls.accent_color
+            pos_hint: {"x": .5, "center_y": 0.84}
+            size_hint: 0.4, 0.08
+            color: app.theme_cls.primary_color
+            min: 0
+            max: 10.99
+            value: app.font_scale
+            on_touch_up: root.set_font_scale(self.value)
+
+        # Number of Questions
+        MDLabel:
+            text: f'{translate(text="nr_questions")}'
+            theme_text_color: 'Primary'
+            pos_hint: {"x": .1, "center_y": 0.68}
+            size_hint: .35, 0.08
+        MDSlider:
+            # theme_thumb_color: app.theme_cls.accent_color
+            pos_hint: {"x": .5, "center_y": 0.68}
+            size_hint: 0.4, 0.08
+            color: app.theme_cls.primary_color
+            min: 3
+            max: 20.99
+            value: app.nr_questions
+            on_touch_up: root.set_nr_questions(self.value)
+
+        # Reverse Mode (switch questions and answers)
+        MDLabel:
+            text: f'{translate(text="reverse_mode")}'
+            theme_text_color: 'Primary'
+            pos_hint: {"x": .1, "center_y": 0.60}
+            size_hint: .35, 0.08
+        MDSwitch:
+            # theme_thumb_color: app.theme_cls.accent_color
+            pos_hint: {"x": .5, "center_y": 0.60}
+            width: dp(32)
+            active: app.reverse_mode
+            on_active: root.set_reverse_mode(*args)
+
+        # # Show Options after answer
+        # MDLabel:
+        #     text: f'{translate(text="show_answers_data")}'
+        #     theme_text_color: 'Primary'
+        #     pos_hint: {"x": .1, "center_y": 0.52}
+        #     size_hint: .35, 0.08
+        # MDSwitch:
+        #     # theme_thumb_color: app.theme_cls.accent_color
+        #     pos_hint: {"x": .5, "center_y": 0.52}
+        #     width: dp(32)
+        #     active: app.show_answers_data
+        #     on_active: root.set_show_answers_data(*args)
+
+        # Show Images instead of names
+        MDLabel:
+            text: f'{translate(text="alternative_mode")}'
+            theme_text_color: 'Primary'
+            pos_hint: {"x": .1, "center_y": 0.44}
+            size_hint: .35, 0.08
+        MDSwitch:
+            # theme_thumb_color: app.theme_cls.accent_color
+            pos_hint: {"x": .5, "center_y": 0.44}
+            width: dp(32)
+            active: app.conversion_activation
+            on_active: root.conversion_activation(*args)
+
+        # Show flag (instead of country)
+        AlternativeCheck:
+            pos_hint: {"x": .15, "center_y": 0.38}
+            active: app.convert_to_flag if app.conversion_activation else False
+            on_active: root.set_convert_to_flag(*args)
+        MDLabel:
+            text: f'{translate(text="show_flag")}'
+            theme_text_color: 'Primary'
+            pos_hint: {"x": .4, "center_y": 0.38}
+            size_hint: .4, 0.06
+
+        # Show flag (instead of country)
+        AlternativeCheck:
+            pos_hint: {"x": .15, "center_y": 0.32}
+            active: app.convert_to_silhouette if app.conversion_activation else False
+            on_active: root.set_convert_to_silhouette(*args)
+        MDLabel:
+            text: f'{translate(text="show_silhouette")}'
+            theme_text_color: 'Primary'
+            pos_hint: {"x": .4, "center_y": 0.32}
+            size_hint: .4, 0.06
+
+
+<AlternativeCheck@MDCheckbox>:
+    group: 'countries_alternative'
+    size_hint: None, None
+    size: dp(48), dp(48)

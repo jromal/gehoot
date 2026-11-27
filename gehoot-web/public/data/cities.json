@@ -1,0 +1,102 @@
+[
+  {
+    "id": "JP_Tokyo",
+    "name": "Tokyo",
+    "country": "Japan",
+    "data": {
+      "population": 37.98,
+      "latitude": 35.6762,
+      "longitude": 139.6503
+    }
+  },
+  {
+    "id": "IN_Delhi",
+    "name": "Delhi",
+    "country": "India",
+    "data": {
+      "population": 29.62,
+      "latitude": 28.6139,
+      "longitude": 77.2090
+    }
+  },
+  {
+    "id": "CN_Shanghai",
+    "name": "Shanghai",
+    "country": "China",
+    "data": {
+      "population": 27.06,
+      "latitude": 31.2304,
+      "longitude": 121.4737
+    }
+  },
+  {
+    "id": "BR_SaoPaulo",
+    "name": "São Paulo",
+    "country": "Brazil",
+    "data": {
+      "population": 22.04,
+      "latitude": -23.5505,
+      "longitude": -46.6333
+    }
+  },
+  {
+    "id": "MX_MexicoCity",
+    "name": "Mexico City",
+    "country": "Mexico",
+    "data": {
+      "population": 21.78,
+      "latitude": 19.4326,
+      "longitude": -99.1332
+    }
+  },
+  {
+    "id": "EG_Cairo",
+    "name": "Cairo",
+    "country": "Egypt",
+    "data": {
+      "population": 20.48,
+      "latitude": 30.0444,
+      "longitude": 31.2357
+    }
+  },
+  {
+    "id": "IN_Mumbai",
+    "name": "Mumbai",
+    "country": "India",
+    "data": {
+      "population": 20.41,
+      "latitude": 19.0760,
+      "longitude": 72.8777
+    }
+  },
+  {
+    "id": "CN_Beijing",
+    "name": "Beijing",
+    "country": "China",
+    "data": {
+      "population": 20.04,
+      "latitude": 39.9042,
+      "longitude": 116.4074
+    }
+  },
+  {
+    "id": "BD_Dhaka",
+    "name": "Dhaka",
+    "country": "Bangladesh",
+    "data": {
+      "population": 20.28,
+      "latitude": 23.8103,
+      "longitude": 90.4125
+    }
+  },
+  {
+    "id": "JP_Osaka",
+    "name": "Osaka",
+    "country": "Japan",
+    "data": {
+      "population": 19.16,
+      "latitude": 34.6937,
+      "longitude": 135.5023
+    }
+  }
+]

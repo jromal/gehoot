@@ -1,0 +1,93 @@
+:root {
+  --background: #0f172a;
+  --foreground: #e2e8f0;
+  --primary: #38bdf8;
+  --card: #1e293b;
+  --border: #334155;
+  --success: #22c55e;
+  --warning: #ef4444;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.btn {
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.btn:hover { background: #2563eb; }
+.btn.secondary { background: #475569; }
+
+.screen {
+  padding: 1.5rem;
+  flex: 1;
+  overflow-y: auto;
+  display: none;
+}
+.screen.active { display: block; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  cursor: pointer;
+  transition: border 0.2s;
+}
+.card:hover { border-color: var(--primary); }
+
+.option {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  cursor: pointer;
+  text-align: center;
+  max-width: 220px;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+.option:hover { border-color: var(--primary); }
+.option.correct { border-color: var(--success); background: #064e3b; }
+.option.wrong { border-color: var(--warning); background: #7f1d1d; }
+
+.progress {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  width: 0%;
+  transition: width 0.3s;
+}
+
+.reveal-answer {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+.reveal-answer .label { font-weight: 600; color: #cbd5e1; }
+.reveal-answer .value { color: var(--primary); font-weight: 700; }
+</style>

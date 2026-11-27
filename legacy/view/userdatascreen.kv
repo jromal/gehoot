@@ -1,0 +1,86 @@
+#:kivy 2.0.0
+#:import translate controller.classes.translate
+
+
+############################################
+# Class object for User Data Screen
+<UserDataScreen>:
+
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: '10dp'
+        spacing: '10dp'
+        size_hint: 0.9, 0.8
+        pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+        MDBoxLayout:
+            orientation: 'horizontal'
+            padding: '10dp'
+            spacing: '10dp'
+            # adaptative_height: True
+            size_hint: 0.8, 0.5
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+            MDTextFieldRound:
+                id: user_name_input
+                pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                size_hint: 0.8, 1.0
+                icon_left: 'account'
+                hint_text: app.user_name
+                helper_text: "Change your user name"
+                max_text_length: 20
+                font_style: 'H4'
+                halign: 'left'
+        
+        MDGridLayout:
+            # adaptive_height: True
+            padding: '10dp'
+            spacing: '10dp'
+            size_hint: 0.8, 0.6
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+            md_bg_color: app.theme_cls.primary_light
+            cols: 3
+            rows: 1
+
+            MDFlatButton:
+                id: button_EN
+                size_hint: 1.0, 1.5
+                on_release: root.set_language('EN')
+                Image:
+                    center: self.parent.center
+                    source: 'assets/images/EN.png'
+            MDFlatButton:
+                id: button_ES
+                size_hint: 1.0, 1.5
+                on_release: root.set_language('ES')
+                Image:
+                    center: self.parent.center
+                    source: 'assets/images/ES.png'
+            MDFlatButton:
+                id: button_DE
+                size_hint: 1.0, 1.5
+                on_release: root.set_language('DE')
+                Image:
+                    center: self.parent.center
+                    source: 'assets/images/DE.png'
+
+        MDBoxLayout:
+            orientation: 'horizontal'
+            padding: '10dp'
+            spacing: '10dp'
+            size_hint: 0.6, 0.6
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+
+            MDFillRoundFlatIconButton:
+                id: save_button
+                font_style: 'H6'
+                size_hint: 0.5, 0.5
+                pos_hint: {'center_x': 0.5, 'center_x': 0.5}
+                text: f'{translate(text="save")}'
+                icon: 'content-save-edit'
+                on_release: root.save_user_data()
+
+        MDBoxLayout:
+            # orientation: 'horizontal'
+            padding: '10dp'
+            spacing: '10dp'
+            size_hint: 1.0, 1.0
